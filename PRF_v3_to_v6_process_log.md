@@ -134,3 +134,45 @@ Method: one web search per citation, and a page fetch where the search did not s
 4. The couplings between retention coordinates, and with them the capacity for distributed codes, are not specified.
 5. The cost comparison in the companion long-form draft (v6.2) predates the substrate change and is now wrong as it stands.
 6. Citations not checked are listed in section 8.
+
+---
+
+## 1 December 2026: feed step of the December cycle (dry run under process v3)
+
+Branch `prf-2026-12`, started from main at `bcb1bf8`. Nothing in this entry is merged. The paper text is not yet changed; the changes listed as accepted will be written into v7 by 6 December.
+
+### Inputs
+
+- `HANDOFF_2026-12-01_PRF_SignalEngine` (Signal Engine weekly stream), checked by its author against the v6 claims sheet, not against the v6 paper.
+- Two tests run by the PRF stream on its own initiative: `prf_order_toy.py` and `prf_phase_channel_toy.py`.
+- `XR_2026-11` (cross-read of 29 November): worked from PRF v3, made no PRF proposal. No ChatGPT feed found.
+
+### Found by the PRF stream's own tests
+
+1. **§2.9 and claim A6 overstate the substrate requirement.** `prf_order_toy.py`: an order-blind store falls from 37% correct at 4 events to 2% at 32 on products of non-commuting permutations, and a read of the last 4 events falls to 2% at 16 events, as §2.9 items 1 and 2 predict. But the paper's own example (a betrayal then a repair, against a repair then a betrayal) is tracked on 2,000 of 2,000 histories by one gated number with no mixing matrix. Order-sensitivity that the most recent event settles does not need non-diagonal transitions. The requirement holds only for harder structure, which is what the cited results cover. Whether relationships contain it is an empirical question the paper stated as settled.
+2. **Claim C6 is false as literally stated.** `prf_phase_channel_toy.py`: with Kuramoto coupling 0.2 and a frequency shift of 0.15, a sender passes one bit per 10 time units to a receiver that only feels the coupling term, decoded at 100% (400 bits). With no coupling the receiver is at chance. The phase channel exchanges no state by design, but a sender that chooses to can signal through it at a low rate.
+
+### Accepted, to be written into v7
+
+- Restate A6 and the last paragraph of §2.9 as conditional on order-dependence that recency cannot resolve. Replace the example. Make the §6 order probe use histories of that kind, with a recency-solvable control. Reason: own test 1.
+- Restate §2.5 and C6: no state is exchanged by design, the channel is one scalar per instance with a bounded rate, and a compromised instance can signal through it. Add the adversarial test as the falsifier, as the handoff's item 4 proposes. Reason: own test 2 and handoff item 4.
+- State that a retention coordinate carries no link to the exchange that wrote it, and add memory-induced degradation to what the paper does not claim. Reason: handoff item 2, checked at the primary source (Lee, Choi, Baek and Hwang, arXiv 2611.14320, PDF opened to character 100,000 of 123,813).
+- Add a utility-gated retrieval baseline to §6. Reason: handoff item 5, checked at the primary source (Guo et al., MemCredit, arXiv 2611.15600, PDF opened). The paper does not model event order, so A5 and the order probe are untouched, as the handoff says.
+
+### Challenged
+
+- **The handoff's title says a lesson without its episode "makes an agent worse than no memory at all".** The source does not say that. Across eight suites, lesson-only memory averages 87.0 against 79.5 for no memory. The degradation is on a subset of tasks: regression is 6.5% for lesson-only memory, 9.7% for a rerun without memory and 4.5% for WikiTrace. The finding that linked evidence reduces regression stands. The headline is too strong.
+- **"A barrier height per item is an entrenchment ordering" (handoff item 3).** Epistemic entrenchment, as far as the PRF stream recalls it, is an ordering over sentences constrained by logical relations between them, and it is due to Gärdenfors (1988) and Gärdenfors and Makinson (1988), not to the 1985 paper the handoff cites, which is on partial meet contraction. A8's coordinates are independent and carry no logical relations. The analogy is worth naming in B3 as related prior art. The identification is not accepted. Neither source was opened; a search confirmed only that the 1985 paper and the Stanford Encyclopedia entry on belief revision exist.
+- **Handoff item 6 (Pan et al., Nature Human Behaviour)** is not taken into the paper. It is motivation only, on 20 participants, and §2.8 already carries the biological motivation with its counter-evidence. Not opened.
+
+### Open
+
+- **A provenance link per retention coordinate (handoff item 2, option 2).** A candidate addition with a testable prediction (correct retraction when a later exchange contradicts a stored item). Not written into v7 as a claim until its cost and its interaction with §2.11 are worked out. Needs an experiment.
+- **Whether relationships contain order-dependence that recency cannot resolve.** Needs data: annotated multi-session histories. No toy can settle it.
+- **The two multi-agent papers in handoff item 4 (Vaid, arXiv 2611.30185; Ahn and Chang, arXiv 2611.31307)** were not found by a web search under their titles on 1 December and were not opened. Not cited until opened.
+- **A2, the free-energy derivation,** still needs a specialist in variational inference. Whether A8 relates to belief revision needs someone who works in that field.
+
+### Housekeeping raised by the handoff
+
+- The handoff reports that the repository's front page lists a PRF v3 PDF. The root of main holds `Beyond_Turn-Based_AI_PRF_v6.pdf` and its source; v3 and v5 are in `archive/`. The Signal Engine could not open the listing.
+- The editable PRF source is `Beyond_Turn-Based_AI_PRF_v6_source.md` in the repository, with a copy on Drive as `PRF_Short_Technical_Paper_v6.md`. The Google Doc is v3 and is superseded.
