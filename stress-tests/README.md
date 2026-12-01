@@ -10,6 +10,7 @@ Records before June 2026 are partial. Private correspondence is not published he
 
 - `2026-11-15_BSR_v7.6_stress_test.md`: five tests run in code on Section 4. Main result: with a fixed tolerance, the safety filter keeps the work with the robot and the person's capacity falls.
 - `bsr_stress_test.py`: the script that reproduces every number in that note. Run `python3 bsr_stress_test.py` (needs numpy).
+- `2026-12-01_feed_collected_and_sources_read.md`: what the December feed contained, which sources were read and in what state.
 - `2026-11-15_backtest_AI_audit_vs_specialist_review.md`: how many of the specialist's five maths corrections an earlier AI audit had flagged. Answer: none.
 
 ## Log
@@ -27,6 +28,7 @@ Records before June 2026 are partial. Private correspondence is not published he
 | 15 Nov 2026 | V7.6 | AI citation check | Da Costa et al. 2020 and Wolbrecht et al. 2008 read at the source | Four errors of attribution and scope; fixed | Other references not re-read |
 | 15 Nov 2026 | V7.6 | AI stress test of Section 4 | Five toy models in code | Fixed tolerance produces dependence; horizon empties the safe set; second stage never chooses; sensor blindness passes the epistemic test | Not reviewed by a specialist |
 | 15 Nov 2026 | V7.7, V7.8 | Reading of five suggested sources | Four read in full text | Three of four accompanying summaries overstated their source; two papers cited | One paper read only through its press release |
+| 1 Dec 2026 | V7.9 | AI reading of the December feed (14 sources named in three files from other AI systems) | Ten read at the primary source, four at named secondary sources; see `2026-12-01_feed_collected_and_sources_read.md` | Four statements in the feed did not survive the full text (Cho, Xu, Kapur, Baltes); Song et al. 2026 read in full and found off-topic | Read through a summarising fetch tool, no second reader; the Lu et al. journal page and the current Légifrance page not opened; paper unchanged |
 
 ## What no check has done yet
 
