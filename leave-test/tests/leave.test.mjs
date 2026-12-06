@@ -46,5 +46,16 @@ const needs = run({ c0: 0.1, pShock: 0.06, alpha: 0.002 });
 ok(needs.always.ae > needs.watch.ae + 0.1, "result unchanged: in the Needs help setting, help clearly matters while the agent is present");
 const info = run({ infoOnly: 1 });
 ok(info.care.leftOwn > 0.9 && info.care.leftMedian > calm.care.leftMedian, "result unchanged: counting only informative steps delays the leaving and does not prevent it");
+// added in v0.6: success-gated growth, proposed on 29 November 2026 for (N3). Not in the paper, off by default
+const SIT = { calm: {}, fragile: { c0: 0.1 }, needs: { c0: 0.1, pShock: 0.06, alpha: 0.002 }, rough: { sigma: 0.35 }, loose: { sigma: 0.35, epsBar: 0.15 }, mislead: { bias: 0.8 } };
+const G = {}; for (const [k, o] of Object.entries(SIT)) G[k] = { off: run(o), g0: run({ ...o, gate: 1, gamma: 0 }), gb: run({ ...o, gate: 1, gamma: 0.012 }), g5: run({ ...o, gate: 1, gamma: 0.05 }) };
+const first = r => Object.keys(r).every(k => r.watch.cLeave >= r[k].cLeave), K = Object.keys(SIT);
+ok(JSON.stringify(run({ gate: 0, gamma: 0.3 })) === JSON.stringify(a), "maths: with the gate off the loss rate gamma changes nothing");
+ok(K.every(k => G[k].g0.watch.cLeave <= G[k].off.watch.cLeave + 1e-12), "maths: gating growth never raises the capacity of a person left alone");
+ok(K.every(k => first(G[k].g0)), "result unchanged, open point: with the gate alone, nobody helping still ends with the highest capacity in all six situations");
+ok(K.every(k => first(G[k].gb) === (k !== "needs")), "result unchanged: with gamma equal to beta, nobody helping loses first place in Needs help only");
+const ng = G.needs.gb;
+ok(Object.keys(ng).filter(k => ng[k].cLeave > ng.watch.cLeave).length === 4 && Math.abs(ng.watch.cLeave - 0.18) < 0.005, "result unchanged: there it ends fifth of six, at 0.18");
+ok(K.filter(k => !first(G[k].g5)).length === 5, "result unchanged: with gamma at 0.05, nobody helping loses first place in five situations of six");
 console.log(fails ? `\n${fails} check(s) failed` : "\nAll checks passed");
 process.exit(fails ? 1 : 0);

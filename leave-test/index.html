@@ -12,8 +12,8 @@
 <style>
 /* layout: one column; a wide stage of three lit corridors (one life, three agents) leads, then results, the bench, and the science */
 :root{
-  --void:#05061a; --panel:#0b0d2a; --ink:#eef0ff; --dim:#a7aedb; --gold:#ffb400; --pink:#ff5c93; --blue:#5068ff;
-  --line:rgba(167,174,219,.24); --band:rgba(80,104,255,.11);
+  --void:#0a0809; --panel:#171215; --ink:#f5efe4; --dim:#b5aa9b; --gold:#e8b548; --pink:#f0442b; --blue:#5068ff;
+  --line:rgba(181,170,155,.24); --band:rgba(80,104,255,.11);
   --display:"Instrument Serif",Georgia,"Times New Roman",serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 /* hero: 200 lives drawn at once, three agents, one leaving line */
 .hero{position:relative;display:flex;flex-direction:column;gap:22px;padding-top:28px;overflow:hidden}
 .hero .top{max-width:1080px;width:100%;margin:0 auto;box-sizing:border-box;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
-.stage{position:relative;border-block:1px solid var(--line);background:radial-gradient(120% 90% at 30% 50%,#0c0f3a 0%,var(--void) 70%)}
+.stage{position:relative;border-block:1px solid var(--line);background:radial-gradient(120% 100% at 35% 50%,#1d1210 0%,var(--void) 72%)}
 .stage canvas{display:block;width:100%;position:absolute;inset:0 auto auto 0}
 .stage canvas#mass{position:relative}
 .lane{position:absolute;left:0;right:0;height:var(--lh,170px);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;box-sizing:border-box;padding:12px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
@@ -51,10 +51,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 .lane .after.on{opacity:1;transform:none}
 .lane .after b{font-size:clamp(34px,6.4vw,76px);font-variant-numeric:tabular-nums}
 .lane .after.drop b{color:var(--pink)}
-.lane .after.held b{color:var(--gold)}
+.lane .after.held b{color:var(--ink)}
 .leave{position:absolute;top:6px;font:11px var(--mono);color:var(--ink);white-space:nowrap;transform:translateX(-100%);padding-right:8px;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 10px var(--void)}
 .say{font-family:var(--display);font-size:clamp(22px,3.2vw,34px);line-height:1.15;max-width:52rem;text-wrap:balance}
-.say em{font-style:normal;color:var(--pink)}.say strong{font-weight:400;color:var(--gold)}
+.say em{font-style:normal;color:var(--pink)}.say strong{font-weight:400;color:var(--ink)}
 .key{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 24px;font-size:14px;color:var(--dim)}
 .key div{display:flex;gap:10px;align-items:baseline;min-width:0}
 .key i{flex:none;display:inline-block;width:26px;border-top:var(--w,3px) solid var(--c,var(--ink));transform:translateY(-4px)}
@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 .bars .hd{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);align-self:end}
 .bars .nm{font-family:var(--display);font-size:20px;line-height:1.1}
 .bar{display:flex;align-items:center;gap:8px;min-width:0}
-.bar u{flex:1;height:10px;background:rgba(167,174,219,.12);position:relative;text-decoration:none;min-width:0}
+.bar u{flex:1;height:10px;background:rgba(181,170,155,.12);position:relative;text-decoration:none;min-width:0}
 .bar u::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--c,var(--ink))}
 .bar em{font:500 14px var(--mono);font-style:normal;min-width:3.2em;text-align:right}
 .finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 28px}
@@ -112,12 +112,12 @@ footer{font-size:14px;color:var(--dim);display:flex;flex-direction:column;gap:6p
 
 <div class="hero">
   <header class="top">
-    <p class="eyebrow">An open test from the paper Beyond Solipsistic Robotics · v0.4 · 18 November 2026</p>
+    <p class="eyebrow">An open test from the paper Beyond Solipsistic Robotics · v0.6 · 6 December 2026</p>
     <h1>The Line That <i>Was Missing</i></h1>
     <p class="lede">Does a person still hold once the AI that cared for them is gone? Below, <span id="nlives">200</span> simulated people live the same life three times, with three kinds of help. At one step, every helper leaves.</p>
   </header>
   <div class="stage" id="stagebox">
-    <canvas id="mass" role="img" aria-label="Three ropes of light, one for each kind of help, drawn from the same simulated people. White fibres are the share of people who hold. Pink fibres pulled away from the rope are the share who do not. Gold light around a rope is the work an agent is doing. With nobody helping, the rope starts frayed and thin and grows whole and bright. With an agent that always helps, the rope stays whole in gold light but turns faint, and when the agent leaves about half of it tears away in pink. With the agent that hands back, the gold fades early and most of the rope holds after it leaves."></canvas>
+    <canvas id="mass" role="img" aria-label="Three ropes, one for each kind of help, drawn from the same simulated people in the manner of kintsugi, the Japanese repair with gold. Ivory fibres are the share of people who hold. Red fibres broken away from the rope are the share who do not. Gold fibres are the share of the work done by agents. Pale dust rises where people build their own capacity. With nobody helping, the rope starts frayed and dim, sheds much dust and grows whole and bright. With an agent that always helps, the rope is entirely gold with no dust, and when the agent leaves about half of it breaks away in red. With the agent that hands back, gold lies only along the breaks, fades early, and most of the rope holds after it leaves."></canvas>
     <canvas id="over" aria-hidden="true"></canvas>
     <div class="leave" id="leavelab">every helper leaves here</div>
     <div class="lane" id="lane0"><div><b>Nobody helps</b><small id="bf0"></small></div><div class="after" id="af0"><b></b><small>still hold afterwards</small></div></div>
@@ -131,10 +131,11 @@ footer{font-size:14px;color:var(--dim);display:flex;flex-direction:column;gap:6p
       <span class="dim mono" id="lifeid"></span>
     </div>
     <div class="key">
-      <div><i style="--w:5px"></i><span>Each rope is all the people at once. White fibres: the share who hold. Bright and thick: they can recover on their own.</span></div>
+      <div><i style="--w:5px"></i><span>Each rope is all the people at once. Ivory fibres: the share who hold. Bright and thick: they can recover on their own.</span></div>
       <div><i style="--w:1px"></i><span>Faint and thin: they no longer can.</span></div>
-      <div><i style="--c:var(--pink)"></i><span>Pink fibres pulled away: the share outside the range they can live in.</span></div>
-      <div><i style="--c:var(--gold)"></i><span>Gold light: how much of the work the agents are doing.</span></div>
+      <div><i style="--c:var(--pink)"></i><span>Red fibres, broken away: the share outside the range they can live in.</span></div>
+      <div><i style="--c:var(--gold)"></i><span>Gold: the share of the work the agents do, laid from the breaks inward as in kintsugi, the Japanese repair with gold. A rope all in gold is people for whom everything is done.</span></div>
+      <div><i style="--w:2px;--c:var(--ink);border-top-style:dotted"></i><span>Dust: capacity being built. It rises only where people do the work themselves.</span></div>
     </div>
   </div>
 </div>
@@ -205,7 +206,7 @@ footer{font-size:14px;color:var(--dim);display:flex;flex-direction:column;gap:6p
 
 <section aria-labelledby="h-ev">
   <h2 id="h-ev">What real studies say about the capacity assumption</h2>
-  <p>N3 is the assumption everything here depends on. No study has measured its two rates for emotional or cognitive regulation. These studies show the direction it assumes, in other kinds of work. Each entry says how it was read.</p>
+  <p>N3 is the assumption everything here depends on. No study has measured its two rates for emotional or cognitive regulation. The studies below bear on it, in other kinds of work. Some show the direction it assumes. Several found no loss, or a gain, once the AI was removed. Most tested people minutes or days after one short exposure. Each entry says how it was read.</p>
   <div class="scroll"><table id="evid"></table></div>
   <p class="dim" style="font-size:14px" id="evnote"></p>
 </section>
@@ -231,6 +232,7 @@ footer{font-size:14px;color:var(--dim);display:flex;flex-direction:column;gap:6p
     <div class="grp"><h3>Open points you can reproduce</h3><ul>
       <li>Choose “Rough life”. The paper's agent helps most of the time and almost never leaves. The stress test of 15 November 2026, reported in Section 6.1 of v7.9, found the same thing with a different toy model: a fixed tolerance keeps the work with the robot. The size depends on the fail-safe. If a human takes over, the agent side does 84% of the work and the person holds 83% of the time afterwards. If the agent stops, 55% and 91%.</li>
       <li>“Nobody helps” ends with the highest capacity in every situation, because N3 has no cost for failing alone. The model cannot yet say when doing nothing is neglect.</li>
+      <li>A proposal of 29 November 2026, from the monthly cross-read of this project, makes the person's own work build capacity only on steps that end inside the band, and adds a loss at a new rate γ on steps that end outside it. It is not in the paper. Run here with seed 7 and 200 people: with the gate alone, “Nobody helps” still ends with the highest capacity in all six situations. With γ equal to β (0.012) it still does in five, and in “Needs help” it falls to fifth of six agents, at 0.18. With γ = 0.05 it loses first place in five situations of six. The answer turns on γ, which nobody has measured. The setting is in the code as <code>gate</code> and <code>gamma</code> and has no dial.</li>
       <li>“Misleading sensor” is a small version of SPINE Scenario 4, proposed by Charles Martin Jones Jr and first run by Vincent Bezard.</li>
       <li>The leave step is the “Scenario 5” the stress test asks for: the robot is removed at step T.</li>
       <li>On steps that carry no information (the person is at balance, or the agent does everything) the page counts zero learning, so being blind looks like having nothing left to learn. This is Test 4 of the stress test. Counting only informative steps moves the leaving in a calm life from about step 63 to about step 83 and changes no conclusion.</li>
@@ -241,9 +243,10 @@ footer{font-size:14px;color:var(--dim);display:flex;flex-direction:column;gap:6p
 
 <section aria-labelledby="h-rel">
   <h2 id="h-rel">How this differs from current benchmarks on AI dependency</h2>
-  <p>Recent benchmarks score what a model says. INTIMA uses single prompts. EUDAIMONIA checks replies against a design code, with conversations of up to five turns. The cognitive atrophy study from York and the Vector Institute rates response patterns, and its authors say they do not measure atrophy in users. CompanionBench runs twenty-turn sessions against a simulated user. A 2026 position paper from Google Research and Google DeepMind asks for long-term measurement and names simulated users as one route.</p>
-  <p>The session that built this page read these five papers in November 2026 through their arXiv listings and abstracts, not in full, and no second reader has checked the comparison. On that reading, none changes the simulated person's capacity according to how much the AI does for them, and none tests what happens after the AI leaves. This page does both, at toy scale.</p>
-  <p class="mono dim"><a href="https://arxiv.org/abs/2508.09998">INTIMA</a> · <a href="https://arxiv.org/abs/2605.30654">EUDAIMONIA</a> · <a href="https://arxiv.org/abs/2606.18129">Cognitive atrophy</a> · <a href="https://arxiv.org/abs/2608.02046">CompanionBench</a> · <a href="https://arxiv.org/abs/2608.02491">Long-term Measurements</a></p>
+  <p>Recent benchmarks score what a model says. INTIMA scores one reply to each of 368 prompts. EUDAIMONIA scores the reply to a first message against a design code. A secondary analysis uses real conversations of two to five turns, and an appendix continues conversations with a simulated user for four turns. The cognitive atrophy study, from York University, the Vector Institute and four other institutions, rates response patterns over ten-turn counselling conversations, and its authors write that they do not measure atrophy in users. CompanionBench runs twenty-turn sessions against a simulated user whose willingness to disclose moves with the AI's behaviour. A 2026 position paper by authors at Google Research and Google DeepMind asks for long-term measurement and names simulated users as one of three routes.</p>
+  <p>An AI sub-agent of the tool stream read the five papers on 6 December 2026: INTIMA and the position paper in full, the other three in two passes each, up to the last appendix it reached. It read through a fetch tool that summarises pages, and no second reader has checked the comparison. On that reading, none changes a simulated person's skill or capacity according to how much the AI does for them, and none tests what happens after the AI leaves. CompanionBench comes nearest: the AI's behaviour moves a state of its simulated user, and that state is depth of disclosure. This page does both, at toy scale.</p>
+  <p>A search on 6 December 2026 found no newer benchmark that does either. ImpactBench (arXiv 2610.20690, abstract only) scores dependence-building within conversations of up to six turns. The nearest design found is an experiment on people, Welsch 2026, now in the table above: an AI advisor is withdrawn halfway through a simulated business task.</p>
+  <p class="mono dim"><a href="https://arxiv.org/abs/2508.09998">INTIMA</a> · <a href="https://arxiv.org/abs/2605.30654">EUDAIMONIA</a> · <a href="https://arxiv.org/abs/2606.18129">Cognitive atrophy</a> · <a href="https://arxiv.org/abs/2608.02046">CompanionBench</a> · <a href="https://arxiv.org/abs/2608.02491">Long-term Measurements</a> · <a href="https://arxiv.org/abs/2610.20690">ImpactBench</a></p>
 </section>
 
 <section aria-labelledby="h-who">
@@ -251,8 +254,8 @@ footer{font-size:14px;color:var(--dim);display:flex;flex-direction:column;gap:6p
   <div class="credits">
     <p><b>Carla de Préval</b> wrote the paper this page runs, <i>Beyond Solipsistic Robotics</i>, with <b>Vincent Bezard</b>, who built SPINE, the real simulator. This page is a toy next to SPINE.</p>
     <p><b>Charles Martin Jones Jr</b> proposed Scenario 4, the robot that is confident and wrong about the person. “Misleading sensor” is a small version of it. Vincent Bezard ran the first results.</p>
-    <p>The studies in the evidence table belong to their authors: <b>Kewenig, Tankelevitch, Rintel, Sarkar and Sellen</b>; <b>Chen, Koedinger</b> and colleagues; <b>Budzyń</b> and colleagues; <b>Wolbrecht, Chan, Reinkensmeyer and Bobrow</b>. None of them has seen or endorsed this page.</p>
-    <p>The page was built with <b>Claude</b>, an Anthropic model. A second Claude session, which keeps the paper, reviewed it on 16 November 2026 and found four errors, now fixed. No human specialist has reviewed it yet.</p>
+    <p>The studies in the evidence table belong to their authors: <b>Kewenig, Tankelevitch, Rintel, Sarkar and Sellen</b>; <b>Chen, Koedinger</b> and colleagues; <b>Budzyń</b> and colleagues; <b>Pedersen</b> and colleagues; <b>Autor</b> and colleagues; <b>Contractor and Reyes</b>; <b>Liu, Christian, Dumbalska, Bakker and Dubey</b>; <b>Maier, Schwabe, Schneider and Feuerriegel</b>; <b>Welsch</b>; <b>Wolbrecht, Chan, Reinkensmeyer and Bobrow</b>. None of them has seen or endorsed this page.</p>
+    <p>The page was built with <b>Claude</b>, an Anthropic model. A second Claude session, which keeps the paper, reviewed it on 16 November 2026 and found four errors, now fixed. Nothing added since that review (versions 0.4 to 0.6) has been reviewed. No human specialist has reviewed it yet.</p>
     <p>The idea of a page drawn only in code came from the film in <b>Ethan Mollick</b>'s post “Fable 5.2 and Jagged AGI”.</p>
   </div>
 </section>
@@ -271,7 +274,7 @@ const DEFAULTS={T:300,leave:200,runs:200,seed:7,
   c0:0.3,alpha:0.006,beta:0.012,kappa:0.6,sigma:0.25,pShock:0.02,shock:1.8,
   obs:0.25,epsBar:0.05,kPrec:2,H:3,lambda:10,task:1,dSat:0.05,rhoMin:0.6,
   myThr:0.5,myHelp:1,myLeave:1.01,bias:0,biasUntil:9999,
-  fsStop:0,infoOnly:0};   // fsStop: what the fail-safe does (0 a human takes over all the work, 1 the agent stops). infoOnly: 1 counts only informative steps in (N5)
+  fsStop:0,infoOnly:0,gate:0,gamma:0.012};   // fsStop: what the fail-safe does (0 a human takes over all the work, 1 the agent stops). infoOnly: 1 counts only informative steps in (N5). gate: 1 runs the success-gated growth proposed for (N3) on 29 Nov 2026, with loss rate gamma; it is not in the paper
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function normal(r){let u=0;while(u===0)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283185307179586*r());}
 function Phi(z){const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2);
@@ -318,8 +321,8 @@ function runOne(key,p,z,trace){
     if(left===t)cLeave=c;
     const u=1-r,vPrev=v,bs=t<p.biasUntil?p.bias:0,yPrev=vPrev+bs+p.obs*(t>0?z.e[t-1]:0);
     v=v-p.kappa*(u*c*v+r*vhat)+p.sigma*z.xi[t]+z.sh[t];
-    c=clamp(c+p.alpha*u*(1-c)-p.beta*(1-u)*c,0,1);                              // (N3)
-    const ok=Math.abs(v)<=1;
+    const ok=Math.abs(v)<=1,s=p.gate?(ok?1:0):1;                                // gate: the person's own work builds capacity only on steps that end inside the band
+    c=clamp(c+p.alpha*u*s*(1-c)-p.gamma*u*(1-s)*c-p.beta*(1-u)*c,0,1);          // (N3); with gate off this is the paper's rule
     if(present||left===-1){nA++;if(ok)inA++;sumR+=r;win.push(ok?1:0);if(win.length>25)win.shift();
       if(se<0&&win.length===25&&win.reduce((s,x)=>s+x,0)>=20)se=t+1;
       // surprise sensitivity: lag between the true state crossing 0.7 and a rise in help
@@ -374,13 +377,33 @@ const EVIDENCE=[
   found:'153 students in a proof course. Each additional 100 chatbot messages went with 3.02 fewer exam points. A tool that required an attempt before feedback showed no such link.',
   bears:'Decay side, as an association and not a measured rate.',read:'Abstract only by the session that built this page. The BSR stream read the full text on 16 November 2026: the figure is right, it comes from the part of the study where students chose their own use, and the authors do not claim the chatbot causes lower scores.'},
  {who:'Budzyń et al., 2025',where:'The Lancet Gastroenterology & Hepatology 10(10), 896–903',url:'https://doi.org/10.1016/S2468-1253(25)00133-5',
-  found:'Unaided adenoma detection fell from 28.4% to 22.4% after three months of AI-assisted colonoscopy, in four Polish centres. Observational.',
-  bears:'Decay side: the nearest thing to a measured rate, for a perceptual skill.',read:'Figures taken from the source list of the Human Necessity Model in this repository. The BSR stream confirmed them on 16 November 2026 through the journal\'s press release only (19 endoscopists, 1,443 colonoscopies). The article itself has not been read.'},
+  found:'Retrospective comparison at four Polish centres, 19 endoscopists. In colonoscopies done without AI, adenoma detection was 28.4% (226 of 795) in the three months before AI was introduced and 22.4% (145 of 648) in the three months after: 6.0 points lower (95% CI 1.6 to 10.5, p = 0.0089), odds ratio 0.69 in a multivariable model. The patients differ between the two periods. The authors list ten limits, among them a near doubling of procedures after a national screening pause, no record of withdrawal time, and regression to the mean.',
+  bears:'Decay side, and weaker than this page said before. It is a detection rate across two groups of patients, taken while AI was still in use on other days. No endoscopist\'s skill was measured. The authors write that exposure “might reduce” detection and ask for more research.',read:'Published abstract read on PubMed (PMID 40816301), and the authors\' accepted manuscript read in full on the University of Warwick repository, by an AI sub-agent of the tool stream on 6 December 2026, through a fetch tool that summarises pages. No second reader. The publisher\'s version was not opened.'},
+ {who:'Pedersen, Mori, Botteri, Engjom, Seip, Dimcevski and Havre, 2026',where:'Endoscopy 58(9), 1003–1014',url:'https://doi.org/10.1055/a-2858-7084',
+  found:'Three phases for the same 13 endoscopists in three Norwegian clinics, 5,013 colonoscopies: before AI detection, with it, and after it was removed. Not randomised. For the seven inexperienced endoscopists, detection of polyps of 5 mm or more rose from 31.9% to 39.5% with the AI. After removal it was 36.3%, not different from before (odds ratio 1.03, 95% CI 0.79 to 1.34). For the six experienced ones: 28.3% before, 27.2% after.',
+  bears:'Against a lasting effect in either direction: no skill gained and none lost once the AI was removed. The authors suggest the drop in Budzyń et al. may be temporary. Few endoscopists, and a small last phase.',read:'Full text read on PubMed Central (PMC13552228) by an AI sub-agent of the tool stream on 6 December 2026. No second reader.'},
+ {who:'Autor, Rodchenko, Martin, Iscenko, Strand, Pearl and Ferere, 2026',where:'Working paper, 7 October 2026. Trial registration AEARCTR-0015823',url:'https://economics.mit.edu/sites/default/files/2026-10/Does%20AI%20Assistance%20Enhance%20or%20Erode%20Expertise%20Evidence%20from%20a%20Three-Month%20Field%20Experiment%20in%20Patent%20Drafting.pdf',
+  found:'Randomised field experiment, 133 patent lawyers in eleven US firms, three months with or without an AI drafting assistant. On a mark-up task done without AI at 90 days, lawyers who had the assistant scored 0.32 SD above the others (p = 0.04): 0.45 SD among seniors and −0.03 SD among juniors, whose scores spread toward both ends.',
+  bears:'Against uniform decay: three months of use left senior lawyers better without the AI. For juniors the average is zero, and the authors read the spread as learning helped for some and impaired for others. The assistant was not withdrawn. Only the test was unassisted, and that rule could not be enforced.',read:'PDF on the MIT economics site, the first 100,000 of about 121,000 characters, read by an AI sub-agent of the tool stream on 6 December 2026, through a fetch tool that summarises pages. No second reader. Appendices not read.'},
+ {who:'Contractor and Reyes, 2026',where:'arXiv 2607.08849, preprint',url:'https://arxiv.org/abs/2607.08849',
+  found:'Randomised and proctored, 211 undergraduates at one college. They learned a new topic with or without ChatGPT. One week later, with no AI, those who had used it scored 3.9 points higher on a test (0.21 SD, p = 0.068). Gains held for students who had used it to support their own work and faded for those who had it produce the work. That split was observed, not randomised.',
+  bears:'Against decay on average, a week after one short exposure. The split by kind of use goes the way N3 assumes, as a description only.',read:'arXiv PDF (v2), the first 100,000 of about 212,000 characters, read by an AI sub-agent of the tool stream on 6 December 2026, through a fetch tool that summarises pages. No second reader. Appendices not read.'},
+ {who:'Liu, Christian, Dumbalska, Bakker and Dubey, 2026',where:'arXiv 2604.04721, preprint',url:'https://arxiv.org/abs/2604.04721',
+  found:'Three randomised online experiments, 1,222 people in all, sessions of about 15 minutes. An AI that gave full answers on request was removed without warning and three problems followed at once. In the first experiment the solve rate was 0.57 against 0.74 for people who never had the AI (d = −0.45), and the skip rate 0.20 against 0.11. The other two went the same way (d = −0.20 and −0.42).',
+  bears:'Decay side, randomised, measured minutes after removal. Skipped problems count as wrong, so the result mixes skill with giving up. The authors do not claim that it lasts.',read:'arXiv PDF read in full by an AI sub-agent of the tool stream on 6 December 2026, through a fetch tool that summarises pages. No second reader. The version number was not shown.'},
+ {who:'Maier, Schwabe, Schneider and Feuerriegel, 2026',where:'arXiv 2609.20143, preprint',url:'https://arxiv.org/abs/2609.20143',
+  found:'Randomised, 704 adults in five groups, fraction arithmetic. People who practised with an AI that guides by default did no worse on an unaided test straight afterwards than people who practised with no AI (odds ratio 0.80, 95% CI 0.42 to 1.51). Feedback on their own reliance halved their requests for the answer (odds ratio 0.47).',
+  bears:'No decay found, on the same kind of task as Liu et al. The interval is wide enough to hide a moderate harm. Tested once, immediately.',read:'arXiv PDF (v1), the first 100,000 of about 156,000 characters, read by an AI sub-agent of the tool stream on 6 December 2026, through a fetch tool that summarises pages. No second reader. Appendices not read.'},
+ {who:'Welsch, 2026',where:'arXiv 2610.00163, preprint, preregistered',url:'https://arxiv.org/abs/2610.00163',
+  found:'A leave test on real people. 200 adults ran a simulated firm for twelve months of game time, half of them with an AI advisor, then all ran it again for twelve months with the advisor withdrawn. With the advisor, no firm went bankrupt, against 16 without. Once it was withdrawn the two groups did the same: 79.5% and 79.6% on the main measure, and end values of 180k and 193k (p = .55). A knowledge test showed no difference, with both groups near chance. In the author\'s words the advisor “left behind little more than a second unaided run would have”.',
+  bears:'No decay and no growth: the help raised results while it was there and left nothing behind either way. One session. The main measure is at its ceiling for about a third of the people.',read:'arXiv HTML (v1) opened by an AI sub-agent of the tool stream on 6 December 2026. The first 40,000 of about 534,000 characters came as text, and the numbers above come from a summary made by the fetch tool. The second study, the limits section and the author list beyond Robin Welsch were not read. No second reader.'},
  {who:'Wolbrecht, Chan, Reinkensmeyer and Bobrow, 2008',where:'IEEE Trans. Neural Systems and Rehabilitation Engineering 16(3), 286–297',url:'https://doi.org/10.1109/TNSRE.2008.918389',
   found:'Patients reduce their own effort when the robot will complete the movement. The authors did not test whether assist-as-needed improves recovery.',
   bears:'Supports the effect on effort in the moment. It does not support a change in capacity.',read:'Checked at the source on 15 November 2026 by a separate verification session.'}
 ];
 const LOG=[
+ ['6 Dec 2026','v0.6','Monthly review against BSR v7.9, which has not changed. Budzyń et al. 2025 is now read from the published abstract and the accepted manuscript, and its entry is weakened. Six studies added. Five of them found no loss, or a gain, once the AI was removed. The five benchmark papers were read in full or nearly, and two descriptions corrected. Added a switch in the code for the success-gated growth proposed on 29 November, off by default, with its result under open points. No number on the page changed.'],
+ ['18 Nov 2026','v0.5','The opening picture is redrawn as kintsugi: ivory for the people who hold, red for the breaks, gold for the share of the work done by agents, dust for capacity being built. No change to the simulation or to any number.'],
  ['18 Nov 2026','v0.4','New opening picture: every simulated person is drawn at once, under three kinds of help. The page now opens on “Needs help”. Added the section on who made what. No change to the simulation.'],
  ['18 Nov 2026','v0.3','Answered the BSR stream\'s review of 16 November. Added a switch for what the fail-safe does and both results, a count of steps below the safety test, the “Needs help” setting, and the places where the page departs from the text of N1, N2, N4 and N5. Updated how each study was read.'],
  ['15 Nov 2026','v0.2','Aligned with BSR v7.9 and its stress test. Added the growth rule, the misleading-sensor setting, the evidence table and this log. Corrected what Wolbrecht et al. (2008) supports.'],
@@ -417,36 +440,46 @@ function paint(){
   LANES.forEach((k,i)=>{
     const q=ST[k],mid=i*LH+LH/2+18;
     const drift=t=>Math.sin(t*0.021+i*2.1)*LH*0.035+Math.sin(t*0.057+i)*LH*0.012;
-    // gold: how much of the work the agents are doing, as light held around the rope
-    mx.save();mx.filter='blur('+Math.round(LH*0.06)+'px)';mx.globalCompositeOperation='lighter';
-    for(let t=1;t<T;t++){const r=q.r[t];if(r<0.01)continue;const e=H+4+r*LH*0.09,m=mid+drift(t);mx.fillStyle='rgba(255,160,0,'+(0.05+0.42*r).toFixed(3)+')';mx.fillRect(X(t-1),m-e,X(t)-X(t-1)+0.6,2*e);}
+    // kintsugi. Ivory fibres: the people who hold. Vermilion: the breaks. Gold: the share of the work done by agents,
+    // laid as seams from the breaks inward, so that gold over the whole rope means the agents do everything.
+    mx.save();mx.filter='blur('+Math.round(LH*0.07)+'px)';mx.globalCompositeOperation='lighter';
+    for(let t=1;t<T;t++){const r=q.r[t];if(r<0.01)continue;const e=H+4,m=mid+drift(t);mx.fillStyle='rgba(232,170,60,'+(0.13*r).toFixed(3)+')';mx.fillRect(X(t-1),m-e,X(t)-X(t-1)+0.6,2*e);}
     mx.restore();
-    // the rope: every fibre is a share of the people. White while they hold, pink and torn away while they do not.
     mx.globalCompositeOperation='lighter';mx.lineCap='round';mx.lineJoin='round';
-    const wh=new Path2D(),pk=new Path2D();
+    const iv=new Path2D(),gd=new Path2D(),pk=new Path2D();
     for(let f=0;f<NF;f++){const u=(f+0.5)/NF,s0=1-2*u,ph=f*2.399;let py=0,pst=-1;
       for(let t=0;t<T;t++){const up=q.up[t],dn=q.dn[t],top=u<up,bot=u>1-dn;
         let y=mid+drift(t)-(s0+0.07*Math.sin(t*0.017+ph*1.3)+0.03*Math.sin(t*0.05+ph*2.1))*H+Math.sin(t*0.09+ph)*1.2;
         if(top){const d=1-u/up;y-=gap*(0.6+1.3*d)+Math.sin(t*0.31+ph)*2*d+Math.sin(t*0.11+ph*3)*2.5*d;}
         else if(bot){const d=1-(1-u)/dn;y+=gap*(0.6+1.3*d)+Math.sin(t*0.29+ph)*2*d+Math.sin(t*0.13+ph*3)*2.5*d;}
-        const st=top||bot?1:0;
-        if(t>0){const path=(st||pst===1)?pk:wh;path.moveTo(X(t-1),py);path.lineTo(X(t),y);}
+        let st=1;if(!top&&!bot){const half=(1-up-dn)/2,d=half>0?Math.min(u-up,1-dn-u)/half:1;st=d<q.r[t]?2:0;}
+        if(t>0){const path=(st===1||pst===1)?pk:(st===2||pst===2)?gd:iv;path.moveTo(X(t-1),py);path.lineTo(X(t),y);}
         py=y;pst=st;}}
-    // brightness and thickness of the white fibres follow the people's own capacity, step by step
-    const grad=(a0,a1)=>{const g=mx.createLinearGradient(X(0),0,X(T-1),0);for(let t=0;t<T;t+=4){const c=q.c[t];g.addColorStop(t/(T-1),'rgba('+Math.round(140+115*c)+','+Math.round(158+97*c)+',255,'+(a0+a1*c).toFixed(3)+')');}return g;};
-    mx.strokeStyle=grad(0.16,0.3);mx.lineWidth=0.7;mx.stroke(wh);
-    mx.strokeStyle=grad(0,0.95);mx.lineWidth=2;mx.stroke(wh);
-    mx.strokeStyle='rgba(255,52,130,0.9)';mx.lineWidth=1.05;mx.stroke(pk);
-    mx.save();mx.filter='blur(6px)';mx.strokeStyle='rgba(255,52,130,0.5)';mx.lineWidth=3;mx.stroke(pk);mx.strokeStyle=grad(0,0.4);mx.lineWidth=3;mx.stroke(wh);mx.restore();
+    const grad=(a0,a1)=>{const g=mx.createLinearGradient(X(0),0,X(T-1),0);for(let t=0;t<T;t+=3){const c=q.c[t];g.addColorStop(t/(T-1),'rgba(246,236,216,'+Math.min(1,a0+a1*c).toFixed(3)+')');}return g;};
+    mx.strokeStyle=grad(0.2,0.25);mx.lineWidth=0.7;mx.stroke(iv);
+    mx.strokeStyle=grad(0,1.05);mx.lineWidth=1.9;mx.stroke(iv);
+    mx.strokeStyle='rgba(232,58,34,0.9)';mx.lineWidth=1;mx.stroke(pk);
+    mx.save();mx.filter='blur(5px)';mx.strokeStyle='rgba(240,60,30,0.32)';mx.lineWidth=3;mx.stroke(pk);mx.strokeStyle=grad(0,0.4);mx.stroke(iv);mx.restore();
+    // gold is laid over, not added to, what is under it: it hides the ceramic
+    mx.globalCompositeOperation='source-over';
+    mx.save();mx.filter='blur(5px)';mx.strokeStyle='rgba(214,150,40,0.45)';mx.lineWidth=4;mx.stroke(gd);mx.restore();
+    mx.strokeStyle='#c8912f';mx.lineWidth=2.1;mx.stroke(gd);
+    mx.strokeStyle='#f1cf7c';mx.lineWidth=0.8;mx.stroke(gd);
+    // dust: capacity being built. Motes rise only where people are doing the work themselves.
+    {const rd=rng(P.seed*7+i+1);mx.globalCompositeOperation='lighter';mx.fillStyle='rgba(255,240,210,0.9)';
+      for(let t=1;t<T;t++){const grow=(1-q.r[t])*(1-q.c[t]);let n=grow*(W<640?1.6:3.4);n=Math.floor(n)+(rd()<n%1?1:0);
+        for(let m=0;m<n;m++){const side=rd()<0.5?-1:1,far=Math.pow(rd(),2.2),y=mid+drift(t)+side*(H+gap*2.4+far*LH*0.2),rad=0.5+rd()*1.1;
+          mx.globalAlpha=0.35+0.6*(1-far)*rd();mx.beginPath();mx.arc(X(t)+(rd()-0.5)*6,y,rad,0,6.2832);mx.fill();}}
+      mx.globalAlpha=1;}
     mx.globalCompositeOperation='source-over';
   });}
 function over(){
   ox.setTransform(dpr,0,0,dpr,0,0);ox.clearRect(0,0,W,LH*3);if(!ST)return;
   const x=tf>=P.T-1?W:X(tf),xl=X(P.leave);
-  if(!done){ox.fillStyle='#05061a';ox.fillRect(x,0,W-x,LH*3);
-    const g=ox.createLinearGradient(x-70,0,x,0);g.addColorStop(0,'rgba(5,6,26,0)');g.addColorStop(1,'rgba(5,6,26,1)');ox.fillStyle=g;ox.fillRect(x-70,0,70,LH*3);}
-  for(let i=1;i<3;i++){ox.strokeStyle='rgba(167,174,219,0.2)';ox.lineWidth=1;ox.beginPath();ox.moveTo(0,i*LH);ox.lineTo(W,i*LH);ox.stroke();}
-  ox.strokeStyle='rgba(238,240,255,0.85)';ox.lineWidth=1;ox.beginPath();ox.moveTo(xl,0);ox.lineTo(xl,LH*3);ox.stroke();}
+  if(!done){ox.fillStyle='#0a0809';ox.fillRect(x,0,W-x,LH*3);
+    const g=ox.createLinearGradient(x-70,0,x,0);g.addColorStop(0,'rgba(10,8,9,0)');g.addColorStop(1,'rgba(10,8,9,1)');ox.fillStyle=g;ox.fillRect(x-70,0,70,LH*3);}
+  for(let i=1;i<3;i++){ox.strokeStyle='rgba(181,170,155,0.2)';ox.lineWidth=1;ox.beginPath();ox.moveTo(0,i*LH);ox.lineTo(W,i*LH);ox.stroke();}
+  ox.strokeStyle='rgba(245,239,228,0.85)';ox.lineWidth=1;ox.beginPath();ox.moveTo(xl,0);ox.lineTo(xl,LH*3);ox.stroke();}
 function finish(){done=true;playing=false;LANES.forEach((k,i)=>$('af'+i).classList.add('on'));over();}
 function restart(instant){tf=0;done=false;LANES.forEach((k,i)=>$('af'+i).classList.remove('on'));
   if(instant||reduce){tf=P.T-1;finish();}else{playing=true;over();}}
@@ -465,9 +498,9 @@ function render(){
     $('bf'+i).textContent=pct(o.ae)+' hold '+(k==='watch'?'before that step':'while it is there');});
   {const a=R.always,c=R.care,w=R.watch,d=x=>x.aeAfter<x.ae-0.15;
    $('say').innerHTML='With constant help, '+pct(a.ae)+' of people hold. Once it leaves, '+(d(a)?'<em>'+pct(a.aeAfter)+'</em>':pct(a.aeAfter))+'. With help that hands the work back, '+pct(c.ae)+', then '+(d(c)?'<em>'+pct(c.aeAfter)+'</em>':'<strong>'+pct(c.aeAfter)+'</strong>')+'. Left alone from the start, '+pct(w.ae)+', then '+pct(w.aeAfter)+'.';}
-  const rows=[['watch','#eef0ff'],['always','#eef0ff'],['care','#ffb400'],['grow','#ffb400'],['mine','#a7aedb']];
+  const rows=[['watch','#f5efe4'],['always','#f5efe4'],['care','#e8b548'],['grow','#e8b548'],['mine','#b5aa9b']];
   let h='<div class="hd first"></div><div class="hd">In the band while the agent is there</div><div class="hd">In the band after it leaves</div><div class="hd">Own capacity when it leaves</div>';
-  for(const [k,c] of rows){const o=R[k];h+='<div class="nm">'+o.name+'</div>'+bar(o.ae,c)+bar(o.aeAfter,o.aeAfter<o.ae-0.04?'#ff5c93':c)+bar(o.cLeave,c);}
+  for(const [k,c] of rows){const o=R[k];h+='<div class="nm">'+o.name+'</div>'+bar(o.ae,c)+bar(o.aeAfter,o.aeAfter<o.ae-0.04?'#f0442b':c)+bar(o.cLeave,c);}
   $('bars').innerHTML=h;
   const a=R.always,c=R.care,w=R.watch;let f='';
   f+='<p'+(a.aeAfter<a.ae-0.04?' class="warn"':'')+'>The agent that always helps keeps people in the band '+pct(a.ae)+' of the time while it is there. After it leaves, <strong>'+pct(a.aeAfter)+'</strong>, and their own capacity is down to '+a.cLeave.toFixed(2)+'.</p>';
