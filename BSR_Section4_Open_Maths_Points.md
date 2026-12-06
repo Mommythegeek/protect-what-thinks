@@ -2,7 +2,7 @@
 
 *Une vérification assistée par IA, ouverte à la correction de la communauté active inference.*
 
-> This note is in French; the notation is standard active-inference. It concerns Section 4 of *Beyond Solipsistic Robotics* (V7.3 to V7.6). V7.5 applies a proposed correction to Eq. 1 and adds Section 4.0; V7.6 corrects the references to Da Costa et al. below after a check against the published article; the other points are unchanged since V7.3. An English version is welcome as a contribution.
+> This note is in French; the notation is standard active-inference. It concerns Section 4 of *Beyond Solipsistic Robotics* (V7.3 to V7.6). V7.5 applies a proposed correction to Eq. 1 and adds Section 4.0; V7.6 corrects the references to Da Costa et al. below after a check against the published article; the other points are unchanged since V7.3. V7.10 (December 2026) adds one open point on (N3), below. An English version is welcome as a contribution.
 
 Ce document liste les points du §4 (V7.3) que nous vérifions encore et que nous soumettons ouvertement à la communauté active inference. Il est ancré sur da Costa et al. (2020, *Active inference on discrete state-spaces*, J. Math. Psych. 99:102447, éq. 13 à 16) et Parr, Pezzulo & Friston (2022). Conformément au Criterion 3 de notre papier méthodologique, le sign-off d'un mathématicien active inference est requis : une formalisation assistée par IA n'est pas un warrant formel suffisant (le §4.3 du papier méthodo documente exactement ce risque). Chaque point ci-dessous est proposé comme correction à vérifier, non comme résultat établi. Objections, contre-exemples et pull requests sont les bienvenus.
 
@@ -36,6 +36,35 @@ Le texte qui suit l'équation doit alors qualifier correctement chaque terme (et
 - Le papier omet les paramètres A (vraisemblance supposée connue).
 
 Question restée ouverte pour un spécialiste : l'hypothèse de postérieur exact est-elle acceptable dans le cadre dyadique de la section 4.2, ou faut-il porter le terme « expected evidence bound » ?
+
+## (N3) (§4.0) — aucun coût pour l'échec en solitaire (ajouté en V7.10, décembre 2026)
+
+*Proposé, assisté par IA, en attente de sign-off d'un spécialiste.*
+
+Manuscrit : c_{t+1} = c_t + α·u_t·(1 − c_t) − β·(1 − u_t)·c_t, où c_t est la capacité de la personne et u_t la part du travail de régulation qu'elle fait elle-même.
+
+Diagnostic. Avec u_t = 1 à chaque pas (personne n'aide) :
+
+- c_{t+1} = c_t + α·(1 − c_t)
+- 1 − c_{t+1} = (1 − α)·(1 − c_t)
+- 1 − c_t = (1 − c_0)·(1 − α)^t
+
+L'état de viabilité v^h n'apparaît nulle part. La capacité monte vers 1 que la personne reste ou non dans V^h. Comme x ↦ x + α·(1 − x) est croissante et que tout u_t < 1 donne un c_{t+1} plus petit, « personne n'aide » finit avec la capacité la plus haute de toutes les politiques. (N1) exclut toujours l'abstention quand le risque prévu dépasse ε_t ; le défaut est donc dans le classement par capacité finale de (N4), pas dans le filtre.
+
+Trouvé par la page leave-test (novembre 2026) : « Nobody helps » finit premier en capacité dans ses six situations. Reproduit le 6 décembre 2026 sur cinq graines.
+
+Réparation candidate, non adoptée (cross-read du 29 novembre 2026). Soit s_t = 1 si le pas se termine dans V^h, 0 sinon, et γ un nouveau taux de perte :
+
+c_{t+1} = c_t + α·u_t·s_t·(1 − c_t) − γ·u_t·(1 − s_t)·c_t − β·(1 − u_t)·c_t
+
+Ce qui a été calculé le 6 décembre 2026 :
+
+- Dans le modèle de la page leave-test (graine 7, 200 personnes) : avec γ = 0, « personne n'aide » reste premier dans les six situations ; avec γ = β = 0,012, il reste premier dans cinq et tombe cinquième sur six dans « Needs help » (capacité 0,18) ; avec γ = 0,05, il perd la première place dans cinq situations sur six. Calcul du tool stream, refait par le stream BSR avec le code de la branche tool-2026-12.
+- Dans le modèle du stress test du 15 novembre (échec d'un pas avec probabilité u·(1 − c)·p0, α = 0,05, p0 = 0,2) : pour u = 1, la variation moyenne sur un pas est (1 − c)·[α·(1 − p0) + p0·c·(α − γ)]. Elle est positive pour tout c < 1 tant que γ < α/p0 = 0,25. Au-delà, elle s'annule en c* = α·(1 − p0)/(p0·(γ − α)), mais c* n'est pas la capacité de repos : en c = 1 il n'y a plus d'échec dans ce modèle, et les trajectoires qui s'en approchent y restent (simulation : 0,97 en moyenne après 600 pas pour γ = 0,5, alors que c* = 0,44). « Personne n'aide » reste premier pour tous les γ essayés jusqu'à 0,5. Script : `stress-tests/bsr_n3_neglect_check.py`.
+
+Conclusion provisoire : la porte seule (γ = 0) ne change aucun classement dans les deux modèles. Le résultat dépend de γ, que personne n'a mesuré, et de la manière dont l'échec est modélisé. Aucune équation n'est modifiée en V7.10.
+
+Questions pour un spécialiste : (1) « la personne a-t-elle réussi seule ? » doit être décidé à chaque pas, alors que le robot ne voit que sa propre estimation b_t ; peut-on définir s_t sans que le robot juge son propre choix avec cette même estimation ? (2) Faut-il plutôt faire entrer la viabilité dans (N4), par exemple en ne comptant la capacité finale que sur les trajectoires restées dans V^h ?
 
 ## Eq. 2 (§4.2) — modèle génératif joint : définitions manquantes
 
@@ -96,6 +125,7 @@ La reformulation « distinction architecturale positive (filtrage avant évaluat
 - Eq. 7 : séparer tolérance et déclencheur de saturation. ☐
 - Prop. 1 : réénoncer sans la limite λ → ∞. ☐
 - Nouveau en V7.5, (N3) : l'hypothèse de capacité dépendante de l'usage, c_{t+1} = c_t + α·u_t·(1 − c_t) − β·(1 − u_t)·c_t, est-elle une forme raisonnable, et comment mesurer α et β ? Wolbrecht et al. (2008) ne la soutient que pour l'effort mesuré pendant le mouvement, pas pour la capacité. ☐
+- Nouveau en V7.10, (N3) : aucun coût pour l'échec en solitaire ; « personne n'aide » finit avec la capacité la plus haute. Réparation candidate (croissance conditionnée au succès, perte γ) essayée dans deux modèles jouets, non adoptée. ☐
 - Nouveau en V7.5, Eq. 11–12 : la seconde étape ne départage que les politiques à coût égal ; faut-il une marge δ_J sur le coût ? ☐
 - Nouveau en V7.5 : la règle d'arrêt conjointe (N5) est-elle optimale sous (N3) ? ☐
 

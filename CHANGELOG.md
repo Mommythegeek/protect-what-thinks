@@ -54,6 +54,24 @@ Everything new in this version is a proposal. It was drafted with AI assistance 
 
 **Known inconsistency in v5, flagged at merge (15 November 2026).** A stress test run on v5 the day it was written found that §2.4, §2.6 and §2.7 together imply the opposite of what the paper wants. With no input, the state relaxes toward the allostatic reference, so anything not encoded in that small reference decays exponentially while the user is away. v5 names the cause in §2.10 (the retention block must not be contracting) and does not repair §2.4. A second finding: §2.9 requires non-diagonal transitions on the retention block, while §3 still describes the substrate as built from familiar primitives and does not cost that change. v5 is published with both flags so the trail is visible. The repair is the next version.
 
+## Beyond Solipsistic Robotics — V7.9 → V7.10 (December 2026)
+
+**One open point, one stated limit and the month's checking record.** No equation changed. Everything new is AI-assisted and awaits specialist sign-off.
+
+- **(N3) has no cost for failing alone (Section 4.0, open).** (N3) is the paper's assumption that a person's capacity grows when they do the work themselves and decays when the robot does it. With nobody helping it gives 1 − c_t = (1 − c_0)(1 − α)^t whatever happens to the person, so a robot that never helps ends with the highest capacity. Found by the leave-test page in November. A candidate repair from the cross-read of 29 November (growth only on steps that end inside the viable set, and a loss at a new rate γ outside it) was run in two toy models and is not adopted: without the loss term it changes no ranking, and with it the answer depends on γ, which nobody has measured.
+- **Evidence read on the decay half of (N3) is mixed (Section 4.0).** Pedersen et al. (2026, 13 endoscopists, 5,013 colonoscopies) and Maier et al. (2026, 704 adults) found no loss after an AI aid was removed. Liu et al. (2026, 307 adults in the first experiment) found a loss within a 13-minute session. None measured care.
+- **A stated limit: the model says nothing about the person's other relationships (Section 4.0).** Cho et al. (2026) is cited as a case where the question arises. That study did not measure displacement.
+- **The main stress-test result held in a second toy model (Section 6.1, Appendix B).** In the leave test's rough-life setting the paper's agent did 84% of the work and capacity fell from 0.30 to 0.11. The size depends on the fail-safe: 55% and 0.30 if the fail-safe stops the agent. Rerun on five seeds.
+- **Section 6.1 says what the simulated person is**: stated equations, not a language model playing a person (Schulz and Scheuber, 2026).
+- **Song et al. (2026)**, left unread in V7.8, was read in full on 1 December. It is about records of floods and droughts in China and is not cited.
+- **Checking record.** Appendix B gains four rows, one of them a test proposed by Charles Martin Jones Jr in issue #1 on 23 November that has not been run. `stress-tests/` gains a dated note and two scripts. One prediction made during this month's check was contradicted by its own simulation and withdrawn; the note says which.
+
+**Credit.** The gap in (N3): the leave-test page (tool stream) and the monthly cross-read. The repair's run in the leave test: the tool stream, 6 December. Sources: the Signal Engine feed of 1 December and the tool stream's handoff of 6 December. All are AI sessions run for Carla de Préval. Each source was reread by the BSR session before use.
+
+**Not in this version, waiting for Carla:** the redesign of viability from the stress test of 15 November, any change to (N3), a mode for progressive decline, and an open question on a third party who can tell the person when the help was wrong.
+
+V7.9 and its source are in `archive/`.
+
 ## SPINE Scenario 4: first simulation results (November 2026)
 
 Vincent Bezard ran a first version of Scenario 4, proposed by Charles Martin Jones Jr in issue #1: reliable information keeps 100% of steps within the simulator's limits, misleading information corrected after 25 steps keeps 61.8% and then recovers, misleading information throughout keeps 0%. Details in **BSR_Scenario4_first_results.md**. Thanks to Vincent for running it. The paper itself is unchanged.
