@@ -1,5 +1,19 @@
 # Changelog
 
+## Beyond Turn-Based AI (PRF) — v6 → v7 (December 2026, proposed)
+
+Everything new in this version is a proposal, drafted with AI assistance and not checked by a specialist. It was written before the outside review of 11 December 2026.
+
+**The federation claim is narrowed (§2.5, §5.4, §6).** A small test (`prf_phase_channel_toy.py`) passed bits between two instances coupled only through the phase term. The paper now says no state is exchanged by design, that a low-rate channel exists, and that its rate is not bounded here. An adversarial test is added to the experiment.
+
+**The substrate requirement is made conditional (§2.9, §3, §6).** The example used since v5 is settled by the most recent event, and one gated number tracks it (`prf_order_toy.py`). The paper now separates counts, recency and composition, and requires non-diagonal transitions only for composition. Whether real relationships contain composition-type dependence is stated as an open empirical question.
+
+**A limit is stated (§2.11).** A retained item carries no link to the exchange that wrote it. The paper makes no claim about memory-induced degradation.
+
+**Prior work (§4).** Belief revision is named as an analogy to the retention barriers, checked at a secondary source. Two November 2026 preprints on evidence-linked and utility-gated memory are cited, and a utility-gated retrieval baseline is added to §6.
+
+`PRF_Claims_Sheet.md` matches v7. `PRF_v3_to_v6_process_log.md` records what was accepted, challenged and left open from the Signal Engine handoff of 1 December. v6 moves to `archive/`.
+
 ## Leave test added (18 November 2026)
 
 `leave-test/` is an interactive page that runs statements (N1) to (N5) of *Beyond Solipsistic Robotics* (v7.9, Section 4.0) on simulated people, removes every helper at a fixed step and reports what holds afterwards. Merged as v0.3 after a review by the BSR stream on 16 November, which found four errors: the fail-safe did the opposite of what the text said, the growth rule broke the safety test without the page saying so, "as written" overstated how closely the agent follows the paper, and "no data leaves your machine" ignored the fonts. All four are fixed and the answer is on pull request 5. v0.4 redraws the opening picture and adds who made what; the simulation is unchanged.

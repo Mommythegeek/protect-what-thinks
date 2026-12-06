@@ -176,3 +176,15 @@ Branch `prf-2026-12`, started from main at `bcb1bf8`. Nothing in this entry is m
 
 - The handoff reports that the repository's front page lists a PRF v3 PDF. The root of main holds `Beyond_Turn-Based_AI_PRF_v6.pdf` and its source; v3 and v5 are in `archive/`. The Signal Engine could not open the listing.
 - The editable PRF source is `Beyond_Turn-Based_AI_PRF_v6_source.md` in the repository, with a copy on Drive as `PRF_Short_Technical_Paper_v6.md`. The Google Doc is v3 and is superseded.
+
+---
+
+## 6 December 2026: write step of the December cycle
+
+- v7 built from v6 by `build_v7.py` (anchor-based, exits if an anchor is missing). 29 pages, about 13,100 words. Review copy without Appendix A and the Changelog: 25 pages.
+- Every item listed as accepted on 1 December is in v7. Every item listed as challenged is named in the v7 changelog under "Not taken from the handoff".
+- One number was corrected while writing. The 1 December entry says lesson-only memory regresses on 6.5% "of tasks solved without memory" without noting that a plain rerun with no memory regresses on 9.7% (Lee et al., arXiv:2611.14320). v7 states both figures, since the comparison weakens the case that the regression is caused by memory.
+- The belief-revision attribution was checked at a secondary source on 6 December (Stanford Encyclopedia of Philosophy, "Logic of Belief Revision", Spring 2023 archive): epistemic entrenchment is credited to Gärdenfors (1988) and Gärdenfors and Makinson (1988); its Dominance postulate ties it to logical consequence; the 1985 paper introduced partial meet contraction. The challenge of 1 December stands. The primary sources remain unopened.
+- The two multi-agent preprints (arXiv:2611.30185, arXiv:2611.31307) could not be fetched and are not cited.
+- Claims file for the outside review: `CLAIMS_2026-12_PRF` on Drive, identical to `PRF_Claims_Sheet.md` on this branch.
+
