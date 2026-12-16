@@ -188,3 +188,79 @@ Branch `prf-2026-12`, started from main at `bcb1bf8`. Nothing in this entry is m
 - The two multi-agent preprints (arXiv:2611.30185, arXiv:2611.31307) could not be fetched and are not cited.
 - Claims file for the outside review: `CLAIMS_2026-12_PRF` on Drive, identical to `PRF_Claims_Sheet.md` on this branch.
 
+---
+
+## 16 December 2026: answer step of the December cycle
+
+Review answered: `HANDOFF_2026-12-11_PRF_ChatGPT` (eleven objections, five marked by the reviewer as blocking). Result: 10 accepted, 0 challenged, 1 open; one point inside P2 challenged. Full answer on Drive as `HANDOFF_2026-12-16_PRF_RESPONSE`. The lists below are copied from it.
+
+The review arrived on 11 December at 09:28 Paris, in a Drive folder of its own, after the PRF stream's check of that morning. It was found on 14 December. A simulation for P3 was run that day (`prf_pull_check.py`). The paper was changed on 16 December only.
+
+## ACCEPTED
+
+**P1. A precision matrix does not give the stability margin.** Accepted in full. §2.7 said that requiring Γ = Π_ψ "guarantees stability in one move". A precision matrix has λ_min > 0. §2.6 needs μ > L. The reviewer's example (Γ = 1, f(x) = 2x) is correct, and the sentence had stood since v3. Settled by: reading §2.6 against §2.7, no computation needed. Change: the sentence is withdrawn in §2.7 and in the abstract. A narrower statement replaces it: under the likelihood-gradient form with fixed observations, reference and precisions, the dynamics are the gradient flow of F, F does not increase, and F ≥ ½λ_min(Π_ψ)‖Φ − h(ν)‖², so the state stays bounded. This is the "different argument" the reviewer said would have to be shown. It is three lines of algebra done here and checked by nobody else. It does not cover time-varying inputs, a moving reference or noise.
+
+**P2, second part. Precision that depends on the state.** Accepted. Salience and the forgetting governor modulate the precisions and depend on the state. Differentiating that dependence adds terms the paper's identification does not have. Change: §2.7 now states that the identification assumes the precisions are frozen on the fast timescale, and that the paper does not show a trained system respects this. Settled by: the reviewer's argument, which is standard.
+
+**P3. The well and escape formulas leave out the quadratic pull.** Accepted in full. §2.11 treated the allostatic pull as a constant tilt. It is quadratic and lowers the barrier. Settled by: algebra (the potential is (a/4)x⁴ − (b/2)x² − c·x with a = κ(1−u), b = a − p − u, c = p·h) and a simulation run here on 14 December (`prf_pull_check.py`): for a = 1, p = 0.2, D = 0.06 the v6 and v7 formula gives 287 time units, the simulation 94, the corrected formula 80; for p = 0.5 the simulation gives 24 and the corrected formula 25. Change: the well condition is now b > 0 and 27ac² < 4b³, the barrier b²/(4a), the retention time (π√2/b)·exp(b²/(4aD)) for a zero reference target. The case of a nonzero target is not given. The author's own check of November tested only the isolated well, which is why it missed this.
+
+**P4. A forgetting signal of 1 does not by itself give the decay bound.** Accepted in full. With the well gone the coordinate relaxes to a point set by the reference and the drive, not to zero. Change: §2.11 now says so, and says §2.10 applies to the released trace's own contribution under §2.10's assumptions. Settled by: the reviewer's scalar example, which is correct.
+
+**P5. The bounded-read statement needs an observation model.** Accepted. As written, an unrestricted selector could compute the product and point at a record that encodes it. Change: item 2 of §2.9 now states the model (everything used comes from stored records, index included; each record a function of at most m events; at most k reads, each chosen from the query and the records already read; G acts faithfully on a state the query can read). A selector that inspects the whole log is item 3. A record holding a running product is item 4. Settled by: the reviewer's argument. Whether this model describes real retrieval systems is not shown.
+
+**P6. The necessity claim reached beyond the cited theorem.** Accepted, and it goes further than the reviewer's first pass. The cited result concerns recurrences that are linear in the state. The PRF update is in general nonlinear in the state. So the theorem constrains the PRF only if the retention update is implemented as a linear-in-state selective recurrence with diagonal transitions, and only for the non-solvable family. Change: a scope paragraph in §2.9; §3 no longer says "a few reflections". Settled by: the reviewer's reading of Merrill, Petty and Sabharwal (S3) and Grazzi et al. (S4). The PRF stream did not reopen those papers for this answer.
+
+**P7. "Low-rate" does not exclude transfer of memory content.** Accepted in full. A private fact can be one bit. Change: §6 no longer says the claim survives at a low rate; §5.4 no longer says the channel "exposes far less"; the paper claims only that the raw state is not transmitted and says this is not a confidentiality guarantee.
+
+**P8. The experiment does not yet identify the pairing, and it is not a pre-registration.** Accepted. Change: §6 states it is an outline, lists what is not fixed, and states that a C8 over C7 difference does not by itself attribute the gain; the conclusion says "outlines" where it said "pre-registers". The words "pre-registered" remain in three sentences of §6 that describe what the eventual protocol will fix. A full plan is not written.
+
+**P9. The read-cost sentence contradicted the operation.** Accepted in full. Change: the read is stated as O(N × M), linear in the field size for fixed M, with no full resource accounting.
+
+**P11. Fixed-depth failure does not force sequential replay.** Accepted in full. Change: item 3 now separates total work (linear) from depth (logarithmic with a balanced tree).
+
+**Coverage notes of the review, also accepted.** "Ultimately bounded" in §2.6 is replaced by the precise statement. The boundedness of the retention block is now stated to depend on the forgetting block being bounded, which is assumed and not proved.
+
+## CHALLENGED
+
+**P2, first part. "The Gaussian prior also contributes +Π_ψ h(ν); it is absent."** Challenged on the fact. Item 2 of §2.7 states it: "the leak is not toward the origin but toward the reference prediction h(ν): the full term is −Π_ψΦ + Π_ψh(ν)". The reviewer reported that the displayed equations of §2.7 did not survive extraction from the PDF, which is the likely reason. The source file with readable equations has been on Drive since 14 December as `PROPOSED_2026-12_PRF_v7_source.md`. What the reviewer is right about: the sentence "term-by-term against Φ̇ = f − ΓΦ" compares with a form that has no offset, and only the following item supplies it. No change was made for this point.
+
+Nothing else is challenged. The PRF stream looked for grounds to challenge P1, P3, P5 and P6 and found none. On P1 the reviewer's counterexample does not satisfy the likelihood-gradient condition, as the reviewer says; the objection is to the sentence, and the sentence was wrong.
+
+## OPEN
+
+**P10. "One architectural implementation of an intuitionist logic of cognitive time."** The reviewer is right that no syntax, semantics or consequence relation is given. No change was made, because this sentence carries the author's philosophical position and the decision is hers. Proposed wording if she wants it marked: "The PRF specification is offered as an architectural analogue of an intuitionist logic of cognitive time; no formal semantics is given here." Who could settle it: a logician working on Kripke semantics for intuitionistic logic.
+
+**Left open inside accepted items, for January or for a specialist.**
+- P1: boundedness under time-varying inputs, a moving reference and noise (dynamical systems).
+- P2: the explicit scalar objective with every frozen dependency named (variational inference).
+- P3: retention time with a nonzero reference target; coupled coordinates (stochastic processes).
+- P5: whether the observation model fits deployed retrieval systems (complexity theory; systems).
+- P6: whether the actual nonlinear PRF update falls under any known expressivity limit (complexity theory).
+- P7: a threat model and a finite leakage criterion (information theory, security).
+- P8: the full pre-registration plan (experimental machine learning).
+- The reviewer's request for a reproducibility pass on the four scripts, now all on Drive.
+
+## Added after review; not attacked
+
+All of the following were written on 16 December 2026 and are marked in the paper with those words. The January review should start here.
+
+1. §2.7 and abstract: the withdrawn stability sentence and the gradient-flow replacement (P1). This is new mathematics, three lines long.
+2. §2.7: the frozen-precision condition (P2).
+3. §2.11: the corrected well condition, barrier and retention-time formula, with simulation figures (P3). New mathematics.
+4. §2.11: the corrected statement at u = 1 (P4); the dependence of the retention bound on the forgetting block.
+5. §2.9: the observation model of item 2 (P5); the scope paragraph (P6); work against depth in item 3 (P11).
+6. §3: read cost (P9); reflections.
+7. §5.4 and §6: no confidentiality claim (P7); outline, attribution (P8).
+8. §2.6: wording.
+
+Items 1 and 3 are longer than "a few lines" in the sense of rule 4 of the process. They are included because leaving them out would leave statements in the paper that are now known to be false. Carla can decide on the 18th whether that is acceptable or whether the pull request should wait.
+
+## Held for January, not in the paper
+
+- `FEED_2026-12-01_ChatGPT`, item 1 (a successful interaction should not lend authority to unrelated content written during it; Ahn and Chang, arXiv:2611.31307). Source not opened by the PRF stream.
+- A provenance link per retention coordinate.
+- The annotated-conversation estimate of how much order-dependence is of the composition kind.
+
+## What a human specialist is needed for
+
+The reviewer's list stands and is adopted: a dynamical-systems or stochastic-process specialist (§2.6, §2.11), a variational-inference specialist (§2.7), a complexity theorist (§2.9), an information-theory or security specialist (§2.5), an experimental machine-learning specialist (§6), a logician (§4).

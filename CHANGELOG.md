@@ -12,6 +12,8 @@ Everything new in this version is a proposal, drafted with AI assistance and not
 
 **Prior work (§4).** Belief revision is named as an analogy to the retention barriers, checked at a secondary source. Two November 2026 preprints on evidence-linked and utility-gated memory are cited, and a utility-gated retrieval baseline is added to §6.
 
+**Corrections of 16 December 2026, after an outside review (not themselves reviewed).** An independent review by ChatGPT dated 11 December raised eleven objections to v7. Ten led to corrections, marked in the paper "added after review; not attacked". The main ones: the statement that a precision-matrix damping operator guarantees stability is withdrawn (it had stood since v3) and replaced by a narrower gradient-flow statement; the retention-time formula of §2.11 now includes the allostatic pull, which the v6 formula left out, and a simulation is reported (`prf_pull_check.py`); the federation channel is no longer described as protecting confidentiality; the experiment section is called an outline. One objection, on the sentence about intuitionist logic in §4, is open.
+
 `PRF_Claims_Sheet.md` matches v7. `PRF_v3_to_v6_process_log.md` records what was accepted, challenged and left open from the Signal Engine handoff of 1 December. v6 moves to `archive/`.
 
 ## Leave test added (18 November 2026)

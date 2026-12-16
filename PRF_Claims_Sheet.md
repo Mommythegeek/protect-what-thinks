@@ -3,7 +3,7 @@
 ### For reviewers, to be read before any changelog, review or process log
 
 **Paper:** *Beyond Turn-Based AI: A Persistent Relational Field Primitive for Lifting False Episodicity*, short technical paper, proposed v7 (Carla de Préval, December 2026).
-**This sheet matches:** proposed v7, on branch `prf-2026-12` of github.com/Mommythegeek/protect-what-thinks, pull request and commit named in the Drive copy's first line. Written against v6 on the main branch at commit `bcb1bf8`.
+**This sheet matches:** proposed v7 with the corrections of 16 December 2026 made after the review of 11 December, on branch `prf-2026-12` of github.com/Mommythegeek/protect-what-thinks, pull request and commit named in the Drive copy's first line. Written against v6 on the main branch at commit `bcb1bf8`.
 **Cycle:** December 2026, the paper's first cycle under the monthly review loop, so every claim is listed. Claims changed this month are marked **[changed in v7]**.
 **Review copy:** `PRF_2026-12_review_copy.pdf` is the full paper with two parts removed: Appendix A ("Who Checked What") and the Changelog. Nothing else is removed. Sentences inside sections that say who has looked at a claim remain. They report who looked and are not evidence.
 
@@ -30,6 +30,7 @@ A plain-language gloss follows each claim, because the author is not a trained s
 **Assumptions.** Bounded inputs. The damping operator changes slowly compared with the state. The linear-growth bound holds for the trained network.
 **What would falsify it.** An error in the Lyapunov computation. A system meeting both conditions whose state diverges. A showing that a fast, learned, state-dependent damping operator breaks the argument inside the stated conditions.
 **Not checked.** Whether a trained network meets the linear-growth bound, and what L is for one.
+**[corrected 16 December 2026 after review; not attacked]** "Ultimately inside a ball" is now stated precisely: the state approaches the ball of radius b/(μ − L) and enters any larger ball in finite time.
 
 ### A2. The fast dynamics are descent on a variational free energy (§2.7)
 
@@ -38,6 +39,7 @@ A plain-language gloss follows each claim, because the author is not a trained s
 **Assumptions.** Gaussian model at both levels. Laplace approximation. Separation of timescales between the fast state and the slow reference.
 **What would falsify it.** A term that does not match when the two equations are compared. A showing that condition (ii) cannot be met by a learned drive reading a frozen transformer. A showing that the result is trivially true of any damped system and therefore earns nothing.
 **Not checked.** The derivation has not been read by a specialist in variational inference. No implementation exists in which condition (ii) is enforced.
+**[corrected 16 December 2026 after review; not attacked]** A further condition is stated: the precisions, including their modulation by salience and the forgetting governor, are held fixed while the fast state is differentiated. If their dependence on the state is differentiated, extra terms appear and the identification fails.
 
 ### A3. Supervision can enter as a prior without breaking A2 (§2.7)
 
@@ -47,11 +49,14 @@ A plain-language gloss follows each claim, because the author is not a trained s
 **What would falsify it.** A showing that fitting ν̄ on labels makes the combined procedure no longer a descent on one free energy. A showing that the update for ν is not the gradient of the stated model.
 **Not checked.** Whether the combined online and offline procedure descends one objective.
 
-### A4. One condition gives both the free-energy reading and stability, on the forgetting block only (§2.7, §2.11)
+### A4. Under the free-energy conditions with fixed inputs the state stays bounded, by a gradient-flow argument (§2.7)
 
-**Claim.** On the forgetting block, requiring the damping operator to be a precision matrix yields A2 and the bound A1 together. On the retention block this does not hold, because the prior there is not Gaussian.
-**What would falsify it.** A showing that the two requirements are not the same condition on the forgetting block, or that the restriction to that block is unnecessary.
-**Not checked.** Nothing beyond the algebra of A1 and A2.
+**[corrected 16 December 2026 after review; not attacked]**
+**Claim.** Versions 3 to 7 claimed that requiring the damping operator to be a precision matrix gives both the free-energy reading and the stability bound A1. That claim is withdrawn: a precision matrix has λ_min > 0, and A1 needs μ > L. The replacement is narrower. If the drive has the likelihood-gradient form g′(Φ)ᵀΠ_σ(σ − g(Φ)) and Γ = Π_ψ, with observations, reference and precisions fixed, then Φ̇ = −∇F with F = ½(σ − g(Φ))ᵀΠ_σ(σ − g(Φ)) + ½(Φ − h(ν))ᵀΠ_ψ(Φ − h(ν)). F does not increase along a trajectory and F ≥ ½λ_min(Π_ψ)‖Φ − h(ν)‖², so ‖Φ(t) − h(ν)‖² ≤ 2F(Φ(0))/λ_min(Π_ψ).
+**In plain terms.** When the update really is "go downhill on one landscape" and the landscape does not move, the state cannot run away.
+**Assumptions.** Fixed observations, fixed reference, fixed precisions. No noise.
+**What would falsify it.** An error in the three lines above. A showing that it is vacuous because the conditions cannot be met by any useful drive.
+**Not checked.** Time-varying inputs, a moving reference, noise, and the coupled retention and forgetting blocks.
 
 ### A5. Retention over records faces a three-way trade-off for order-sensitive state (§2.9)
 
@@ -61,6 +66,7 @@ A plain-language gloss follows each claim, because the author is not a trained s
 **Assumptions.** Real relationships contain order-sensitive structure. The cited complexity results (Barrington 1989; Merrill & Sabharwal 2023) apply as used.
 **What would falsify it.** A counterexample to item 1 or 2. A showing that the cited results are misapplied. Evidence that real conversational histories contain too little order-sensitive structure for the argument to matter (see C2).
 **Not checked.** The cited complexity results were confirmed to exist with their stated authors and venues; the proofs were not re-derived. Items 1 and 2 were reproduced on a counting toy (`prf_order_toy.py`).
+**[corrected 16 December 2026 after review; not attacked]** Item 2 now states its observation model: everything used at resumption comes from stored records (any index included), each a function of at most m events; at most k records are read, each chosen from the query and the records already read; G acts faithfully on a state the query can read. Item 3 now says the log must be processed in full with depth growing with its length (sequentially, or as a balanced tree with logarithmic depth and linear total work), not that it must be replayed sequentially.
 
 ### A6. The retention update needs non-diagonal transitions only if the state depends on composition (§2.9, §3) [changed in v7]
 
@@ -69,6 +75,7 @@ A plain-language gloss follows each claim, because the author is not a trained s
 **Assumptions.** The cited results apply to the update used. Real multi-session histories contain composition-type dependence (unknown).
 **What would falsify it.** A diagonal selective model that tracks long compositions in a non-solvable group at fixed precision. A showing that the structured transitions proposed cannot compose such operators, or cost more than stated. Evidence that real conversational histories contain no composition-type dependence, which would not falsify the conditional but would make the requirement idle.
 **Not checked.** No learned model was trained. The toy shows only that the recency case needs no matrix (`prf_order_toy.py`: 2,000 of 2,000 histories of 40 events).
+**[corrected 16 December 2026 after review; not attacked]** Scope narrowed further: the requirement applies only if the retention update is implemented as a linear-in-state selective recurrence with diagonal transitions, and only for composition in a non-solvable group. The PRF update is in general nonlinear in the state, which is another route to state tracking. "A product of a few reflections" is replaced by "a product of reflections, number not established".
 
 ### A7. Direct forgetting has a computable decay time (§2.10)
 
@@ -80,15 +87,17 @@ A plain-language gloss follows each claim, because the author is not a trained s
 
 ### A8. Retained content survives silence through a multi-well prior (§2.11)
 
-**Claim.** With a double-well potential W(x) = ¼(x² − 1)² on each retention coordinate, barrier coefficient κ_i set by salience and lowered by the forgetting governor u_i:
-(a) both wells exist while the pull toward the reference is below (2/(3√3))·κ_i ≈ 0.385·κ_i;
-(b) the mean time for noise of strength D to flip a coordinate is about (π√2/κ_i)·exp(κ_i/(4D)), for D much smaller than κ_i/4;
-(c) the retention block is bounded for any growth constant L, with radius of order √(d_R(L + κ_max)/κ_min);
-(d) at u_i = 1 the well is gone and A7 applies.
-**In plain terms.** Each remembered item is a switch with two positions. Salience sets how hard it is to flip, and forgetting makes it easier.
-**[changed in v7]** The paper now states that a retention coordinate carries no link to the exchange that wrote it, so a wrong item can be held firmly and cannot be checked against its source. A provenance link is named as a candidate and is not adopted.
-**Assumptions.** Independent coordinates, small noise, barriers that do not change during the escape. Capacity is about one yes-or-no choice per coordinate. Couplings between coordinates are not specified.
-**What would falsify it.** An error in (a), (b) or (c). A simulation contradicting the formula in its stated range (the script `prf_gap_toy.py` in the repository lets you rerun the author's check). A showing that realistic couplings or time-varying barriers destroy the wells. A showing that the learned drive already provides persistence, which would make the change unnecessary (see C4).
+**[corrected 16 December 2026 after review; not attacked]**
+**Claim.** With no input, retention coordinate i moves in U(x) = κ_i(1−u_i)·¼(x²−1)² + ½u_i x² + ½p_i(x − h_i)², where κ_i is set by salience, u_i is the forgetting signal, p_i the allostatic precision and h_i the reference target. Write a = κ_i(1−u_i), b = a − p_i − u_i, c = p_i h_i, so U(x) = (a/4)x⁴ − (b/2)x² − c·x + const. Then:
+(a) two wells exist if and only if b > 0 and 27·a·c² < 4·b³; for h_i = 0 they sit at ±√(b/a) with barrier b²/(4a);
+(b) for h_i = 0 and noise strength D much smaller than b²/(4a), the mean time for noise to flip the coordinate is about (π√2/b)·exp(b²/(4aD));
+(c) the retention block is bounded for any growth constant L, provided the inflow from the forgetting block is bounded;
+(d) at u_i = 1 the well is gone and the coordinate relaxes toward a point set by the reference and the drive, not toward zero; A7 then applies to the released trace's own contribution under A7's assumptions.
+Versions 6 and 7 gave (a) as "pull below 0.385·κ_i" and (b) as (π√2/κ_i)·exp(κ_i/(4D)). Those are the isolated-well case b = a and overstate retention when the pull is present.
+**In plain terms.** Each remembered item is a switch with two positions. Salience makes it harder to flip, forgetting and the pull toward the reference make it easier.
+**Assumptions.** Independent coordinates, small noise, barriers that do not change during the escape. Capacity is about one yes-or-no choice per coordinate. Couplings between coordinates are not specified. A retention coordinate carries no link to the exchange that wrote it.
+**What would falsify it.** An error in (a) to (d). A simulation contradicting (b) in its stated range. A showing that realistic couplings or time-varying barriers destroy the wells. A showing that the learned drive already provides persistence (see C4).
+**Not checked.** A nonzero reference target in (b). Coupled coordinates. The joint boundedness assumed in (c). Simulation for one coordinate: with a = 1, p = 0.2, D = 0.06 the corrected formula gives 80, the simulation 94, the v6 and v7 formula 287 (`prf_pull_check.py`).
 
 ---
 
@@ -127,6 +136,7 @@ A plain-language gloss follows each claim, because the author is not a trained s
 **What would falsify it.** C8 does not beat C7. The paper states that the proposal then adds nothing beyond existing test-time memory.
 **[changed in v7]** A utility-gated retrieval baseline (MemCredit-style, Guo et al., arXiv:2611.15600: 86.57% against 65.67% for BM25 on ALFWorld at a 500-token budget) is added to the retrieval conditions.
 **For the reviewer.** Is this the right decisive contrast? Is the evaluation independent enough of training? Is anything in the protocol tilted toward the PRF?
+**[corrected 16 December 2026 after review; not attacked]** The experiment section is an outline of a pre-registration: metric definitions, thresholds, power calculation, the C7 implementation and the analysis plan are not fixed. A C8 over C7 difference would not by itself attribute the gain to the pairing; attribution rests on the ablations with matched resources.
 
 ### C2. Order-sensitivity probe, in two families (§6, from A5 and A6) [changed in v7]
 
@@ -156,6 +166,7 @@ A plain-language gloss follows each claim, because the author is not a trained s
 **Assumptions.** The receiver has no other access to the sender.
 **What would falsify it.** A demonstrated rate high enough to transfer memory content. An ablation (C12) showing the coupling does nothing useful, which would remove the reason to accept any leak.
 **Not checked.** Rates for more than two nodes, for learned dynamics, or with any defence. The toy (`prf_phase_channel_toy.py`) found 400 of 400 bits decoded at 0.1 bit per time unit with κ = 0.2, frequency shift 0.15 and noise 0.05, and chance level with κ = 0.
+**[corrected 16 December 2026 after review; not attacked]** No confidentiality is claimed. A private fact can be one bit, so no positive rate excludes transfer of memory content. The paper claims only that the raw state is not transmitted. A leakage figure needs a stated threat model.
 
 ---
 
@@ -192,4 +203,8 @@ Load-bearing citations carried over from v6 and used by claims changed this mont
 
 ## Scripts a reviewer can rerun
 
-`prf_gap_toy.py`, `prf_order_toy.py`, `prf_phase_channel_toy.py`, in the repository on branch `prf-2026-12`. Each needs only numpy and prints its own table.
+`prf_gap_toy.py`, `prf_order_toy.py`, `prf_phase_channel_toy.py`, `prf_pull_check.py`, in the repository on branch `prf-2026-12`. Each needs only numpy and prints its own table.
+
+## A statement outside the numbered claims that a reviewer challenged
+
+§4 says the PRF "is one architectural implementation of an intuitionist logic of cognitive time". No syntax, semantics or consequence relation is given for that. It is listed here as open: the author has not yet decided whether it stays as written or is marked as an analogy.
