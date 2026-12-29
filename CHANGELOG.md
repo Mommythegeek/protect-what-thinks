@@ -75,6 +75,12 @@ Everything new in this version is a proposal. It was drafted with AI assistance 
 - Open: whether the resilience estimate of (N5) can be built without the belief, as Section 4.5 asks.
 - Appendix B.1 and `stress-tests/README.md` gain one row per objection. `leave_test_replication.mjs` now also reads capacity at the common step.
 
+**Added after review; not attacked (29 December 2026).** A separate AI session (the Signal Engine) reread the three studies of Section 4.0 on 21 December. Each figure below was then reread on arXiv on 29 December. The outside AI reviewer had still not reviewed V7.10.
+
+- Section 4.0, Liu et al.: the figures are now those of version 6 of the preprint, the current one (305 adults, 0.57 against 0.74, d = −0.45). Version 2 gave 307, 0.73 and d = −0.42, and both are stated. The reference now names version 6.
+- Section 4.0, Maier et al.: one sentence says the odds ratio compares two of the study's five groups, 137 adults with the AI assistant and 146 without, out of 704.
+- Appendix B.1 and `stress-tests/README.md` gain one row.
+
 **Credit.** The gap in (N3): the leave-test page (tool stream) and the monthly cross-read. The repair's run in the leave test: the tool stream, 6 December. Sources: the Signal Engine feed of 1 December and the tool stream's handoff of 6 December. All are AI sessions run for Carla de Préval. Each source was reread by the BSR session before use.
 
 **Not in this version, waiting for Carla:** the redesign of viability from the stress test of 15 November, any change to (N3), a mode for progressive decline, and an open question on a third party who can tell the person when the help was wrong.
