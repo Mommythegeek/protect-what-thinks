@@ -264,3 +264,75 @@ Items 1 and 3 are longer than "a few lines" in the sense of rule 4 of the proces
 ## What a human specialist is needed for
 
 The reviewer's list stands and is adopted: a dynamical-systems or stochastic-process specialist (§2.6, §2.11), a variational-inference specialist (§2.7), a complexity theorist (§2.9), an information-theory or security specialist (§2.5), an experimental machine-learning specialist (§6), a logician (§4).
+
+---
+
+## 1 January 2027: feed step of the January cycle
+
+Branch `prf-2027-01`, started from the head of `prf-2026-12` (commit `44df735`) and not from main, because pull request 8 (v7) has had no go and is still open; main still carries v6. If pull request 8 is merged first, this branch is brought up to date with main before its own pull request is opened. Nothing in the paper was changed today.
+
+**Feed received, all checked against `PROPOSED_2026-12_PRF_v7_after_review_source.md`:**
+
+- `HANDOFF_2026-12-29_PRF` (soul covenant stream): four papers v7 does not cite (Mitra, RPMem, Logan, Foxworthy), abstracts only.
+- `HANDOFF_2027-01-01_PRF_SignalEngine`: CATCH; cross-speaker merges (Rahbar); proposal 3 of `XR_2026-12`; McNamee et al. No source opened by that run.
+- `XR_2026-12` (27 December), proposal 3. `SE_2026-12-14`, `SE_2026-12-21`, `SE_2026-12-28`.
+- No `FEED_..._ChatGPT` file for January was found on Drive.
+- Still held from December: `FEED_2026-12-01_ChatGPT` item 1 (Ahn and Chang, arXiv:2611.31307), not opened.
+
+**How far each source was read by the PRF stream.** "Reader" means the full text was opened and read through an automatic reading tool that answered set questions; equations were not checked line by line against the PDF.
+
+| Source | State |
+| :-- | :-- |
+| Mitra, arXiv:2602.21220 | primary: full text by reader; **the field and coupling source code of `rotalabs-fieldmem` 1.1.0 read directly and run** |
+| RPMem, Zhao et al., arXiv:2609.23466 | primary by reader, first 100,000 of 165,171 characters (appendices after that not read) |
+| Logan, arXiv:2601.09913 | primary: full text by reader |
+| Foxworthy, bioRxiv 10.64898/2026.02.19.706800 | primary: full text by reader; the policy equation was missing from the extracted text |
+| CATCH, Chen et al., arXiv:2612.15367 | primary: full text by reader |
+| Rahbar, arXiv:2612.25673 | abstract only (papers.cool copy) |
+| Yuan et al., arXiv:2609.15482 | could not open (not found by search) |
+| Chen, Zhu and Zheng, arXiv:2612.22758 | named secondary source only (`SE_2026-12-21`, item 8) |
+| McNamee et al. | not opened |
+| Ahn and Chang, arXiv:2611.31307 | not opened |
+
+### Test run today: `prf_fieldmem_order_check.py`
+
+Mitra's own `MemoryField` class, unmodified, package defaults, 48 by 48 field. Two kinds of event (two generators of the permutation group S5) are written at two positions; a readout is trained on 900 sequences and tested on 300 to recover the composed permutation, which depends on the order of the events.
+
+| events | chance | counts only | counts + last 2 | counts + last 4 | field, linear readout | field, MLP readout | exact tracker |
+| --: | --: | --: | --: | --: | --: | --: | --: |
+| 2 | 0.26 | 0.74 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| 4 | 0.20 | 0.52 | 0.76 | 1.00 | 0.58 | 0.94 | 1.00 |
+| 8 | 0.05 | 0.25 | 0.36 | 0.56 | 0.23 | 0.21 | 1.00 |
+| 12 | 0.03 | 0.17 | 0.23 | 0.33 | 0.10 | 0.13 | 1.00 |
+
+Reading: at 4 events the field still gives the order to a nonlinear readout. At 8 and 12 events the readout does no better than knowing how many events of each kind occurred. This matches the code: every operation on the field (diffusion, decay, the 10% consolidation boost, injection) is linear in the field, so the field is a weighted sum of what was written. Limits: the three baseline columns are upper bounds measured on the sample, the field columns are test accuracy with 900 training sequences, and a readout that fails is not proof the information is absent. The test says nothing about Mitra's benchmark results, which use the field as a score over a separate store of memories.
+
+Other observations from the package: `memory/forgetting.py`, `memory/consolidation.py` and `fields/operations.py` are empty files in version 1.1.0; forgetting and consolidation are in `fields/memory_field.py`. The package default diffusion rate is 0.01; the paper reports D = 0.02.
+
+## ACCEPTED (to be written into §4 and §6 on the 6th)
+
+1. **Mitra must be cited and credited** for decay slowed by an importance variable that rises with access, in a continuous dynamical memory, with coupling between agents and public code. PRF may not present importance-weighted forgetting as new. The difference PRF can state: no regulator (all parameters fixed by hand); coupling exchanges the field values themselves (paper Eq. 6; `couple_fields` in the code); the field is a score laid over stored memories, and the store does the remembering.
+2. **The word "field".** Mitra's is a field over a surface with a diffusion equation. PRF's Φ is a state vector. §4 should say so in one sentence.
+3. **RPMem must be cited as the closest trained system.** A fixed-size latent state carried across sessions, updated by h_t = z_t ⊙ h_{t−1} + (1 − z_t) ⊙ q_t with a learned, input-dependent gate, trained on the task loss, tested on three benchmarks with five backbones. This is the "persistent state instead of records" idea already built and measured. What PRF adds is untested: a regulator with a reference that moves, and a federation. Its update is coordinate-wise and linear in the state, which is the family §2.9 says cannot track composition; that is a prediction about RPMem that can be tested, and the paper reports no test with sessions reordered (in the part read).
+4. **Logan must be cited.** PRF meets four of his six properties (persistence, selective retention, temporal continuity, consolidation). It does not meet "retrieval-driven mutation" or "associative routing" as he defines them, because PRF has no fragments to retrieve or link. So PRF is not a member of his class as written; his class assumes a store of addressable fragments.
+5. **Foxworthy must be cited.** His viability variables (predictive entropy, norm of the adaptive parameters) enter action selection as soft constraints; they are fixed by the designer, which he names as his central limitation. PRF's regulator acts on forgetting, consolidation and salience and has a reference that adapts. His divergence experiment uses two opposing streams, which is a difference of content; it is not the same events in two orders, so it does not pre-empt the §6 order probe.
+6. **CATCH: add a probe drawn after the trace is written to §6**, as the Signal Engine proposes. PRF's salience is set at write time, so a question nobody foresaw about a low-salience trace is the case to measure.
+7. **Rahbar: §2.11's statement that a retained item carries no link to the exchange that wrote it now has a measured failure to cite** (Graphiti merged speaker-relative references in 39 of 120 histories against 3 of 120 with explicit names; abstract only). The provenance link held since December moves up.
+8. **From proposal 3 of `XR_2026-12`: the replay arm.** Give a fresh model the complete log and compare with carried state, in the §6 order probe. (The probe is in §6; the cross-read cites §4.)
+
+## CHALLENGED
+
+1. **"Phase coupling without state exchange" as the difference from Mitra** (`HANDOFF_2026-12-29_PRF`). v7 withdrew the confidentiality claim after `prf_phase_channel_toy.py` decoded 400 of 400 bits through the phase. The difference that survives is what is coupled (one phase per agent against the whole field), not that nothing passes.
+2. **"Run his public code beside ours"** (same handoff). PRF has no implementation, only toy scripts. What was possible was to run his code on PRF's order question; done above.
+3. **CATCH as "deciding at write time makes an agent fail"** (`HANDOFF_2027-01-01_PRF_SignalEngine`). The 0 to 26.3 against 81.3 to 98.8 figures are right for the source-native split. But the authors say they do not attribute the gap to commitment timing alone; on their Fresh split, retrieval over raw history also collapses (BM25 16.3, dense 21.3, lexical 13.8) while one route reaches 86.3; and no route in the benchmark is a learned latent state. It is evidence about text summaries against raw retrieval, and about the read step.
+4. **Proposal 3's policy prediction** ("portability rules will not restore the relationship"). It does not follow from §2.9. A complete export keeps the order of events and can be replayed; §2.9 says replay costs more as the history grows. The grief reported may come from the model behind the app being changed, which PRF does not address. The one study it rests on (Yuan et al.) could not be opened by the cross-read or by this stream.
+5. **Foxworthy "already runs a test close to ours"** (bottlenecks section of the 29 December handoff): opposing streams, not reordered events; see accepted item 5. That section belongs to the bottlenecks paper and is recorded here only for the PRF order probe.
+
+## OPEN
+
+1. Whether the two couplings (Kuramoto phase against diffusive field coupling) differ in the mathematics once information passes through the phase. The handoff proposes asking Vincent Bézard. Carla's decision.
+2. Whether RPMem fails on reordered sessions as §2.9 predicts. Its code is public; a test is possible but needs a GPU and the PERMA data. Not run.
+3. The 65,171 characters of RPMem's appendices not read; whether a reordering test is in them.
+4. McNamee et al.; Ahn and Chang; Chen, Zhu and Zheng; Yuan et al.: not opened.
+5. P10 (the intuitionist-logic sentence) and the go for pull request 8: still with Carla.
+6. No Signal Engine source check of v7's load-bearing citations exists for December (stated by the Signal Engine itself).
